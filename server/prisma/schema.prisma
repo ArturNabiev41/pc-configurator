@@ -1,0 +1,98 @@
+// Схема БД PC Configurator (PostgreSQL). Пять сущностей:
+// User → Build (1:N), Category → Component (1:N), Build → BuildItem (1:N), Component → BuildItem (1:N)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Prisma 7: строка подключения (DATABASE_URL) задаётся в prisma.config.ts
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum Purpose {
+  gaming
+  office
+  programming
+  video_editing
+  design
+  universal
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(user)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  builds Build[]
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  components Component[]
+}
+
+model Component {
+  id             Int      @id @default(autoincrement())
+  name           String
+  manufacturer   String
+  categoryId     Int
+  price          Decimal  @db.Decimal(12, 2)
+  specifications Json
+  description    String?
+  imageUrl       String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  category   Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  buildItems BuildItem[]
+
+  @@unique([categoryId, name])
+  @@index([manufacturer])
+  @@index([price])
+}
+
+model Build {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  name        String
+  budget      Decimal  @db.Decimal(12, 2)
+  purpose     Purpose
+  totalPrice  Decimal  @db.Decimal(12, 2)
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items BuildItem[]
+
+  @@index([userId])
+}
+
+model BuildItem {
+  id              Int     @id @default(autoincrement())
+  buildId         Int
+  componentId     Int
+  quantity        Int     @default(1)
+  priceAtCreation Decimal @db.Decimal(12, 2)
+
+  build     Build     @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  component Component @relation(fields: [componentId], references: [id], onDelete: Restrict)
+
+  @@unique([buildId, componentId])
+  @@index([componentId])
+}
