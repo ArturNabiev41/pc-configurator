@@ -3,6 +3,9 @@
 **Разработка системы интеллектуального подбора компьютерных комплектующих на основе бюджета и требований пользователя.**
 Курсовой проект по ПМ4 «Разработка браузерных приложений», специальность 06130100 «Программное обеспечение (по видам)».
 
+**Онлайн-версия:** [сайт на GitHub Pages](https://arturnabiev41.github.io/pc-configurator/) · [REST API на Render](https://pc-configurator-api-jeu5.onrender.com/api/health) · [сценарий показа](docs/DEMO.md)
+
+
 Веб-приложение (REST API на Node.js + интерфейс), которое по бюджету в тенге и назначению подбирает три **совместимых** сборки ПК, считает условную оценку производительности и позволяет сохранять и сравнивать сборки.
 
 ## Актуальность
@@ -228,12 +231,12 @@ git remote add origin https://github.com/<логин>/pc-configurator.git && git
    ```bash
    git init && git add . && git commit -m "PC Configurator"
    git branch -M main
-   git remote add origin https://github.com/ВАШ-ЛОГИН/pc-configurator.git
+   git remote add origin https://github.com/ArturNabiev41/pc-configurator.git
    git push -u origin main
    ```
    Файл `.env` в репозиторий не попадает (он в `.gitignore`).
-2. **Render (БД + API).** Render → New → **Blueprint** → выберите репозиторий; `render.yaml` создаст PostgreSQL `pc-configurator-db` и веб-сервис `pc-configurator-api`. Когда спросит значения: `CORS_ORIGIN` = `https://ВАШ-ЛОГИН.github.io`, `ADMIN_PASSWORD`, `DEMO_USER_PASSWORD` — свои. При старте автоматически выполняются миграции и наполнение каталога. Проверка: `https://<сервис>.onrender.com/api/health`.
-3. **GitHub Pages.** В репозитории: Settings → **Pages** → Source: **GitHub Actions**. Затем Settings → Secrets and variables → Actions → **Variables** → New: `API_URL` = `https://<сервис>.onrender.com/api`. Вкладка Actions → *Deploy to GitHub Pages* → Run workflow. Сайт: `https://ВАШ-ЛОГИН.github.io/pc-configurator/`.
+2. **Render (БД + API).** Render → New → **Blueprint** → выберите репозиторий; `render.yaml` создаст PostgreSQL `pc-configurator-db` и веб-сервис `pc-configurator-api`. Когда спросит значения: `CORS_ORIGIN` = `https://arturnabiev41.github.io`, `ADMIN_PASSWORD`, `DEMO_USER_PASSWORD` — свои. При старте автоматически выполняются миграции и наполнение каталога. Проверка: `https://<сервис>.onrender.com/api/health`.
+3. **GitHub Pages.** В репозитории: Settings → **Pages** → Source: **GitHub Actions**. Затем Settings → Secrets and variables → Actions → **Variables** → New: `API_URL` = `https://<сервис>.onrender.com/api`. Вкладка Actions → *Deploy to GitHub Pages* → Run workflow. Сайт: `https://arturnabiev41.github.io/pc-configurator/`.
 
 Клиент для Pages собирается скриптом `scripts/build-pages.mjs` (добавляет префикс подпапки и адрес API). Локально проект работает как раньше.
 

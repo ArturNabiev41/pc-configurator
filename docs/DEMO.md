@@ -2,9 +2,9 @@
 
 **PC Configurator** — сайт для подбора комплектующих ПК под бюджет и задачи. Пользователь вводит бюджет (в ₸) и выбирает до 3 целей (игры, офис, программирование, монтаж и т. д.) — сервер подбирает совместимую сборку из каталога реальных товаров (193 позиции, цены alfa.kz на 15.11.2026).
 
-- Сайт: `https://ВАШ-ЛОГИН.github.io/pc-configurator/`
-- API (Render): `https://pc-configurator-api.onrender.com/api` · проверка: `/api/health`
-- Код: `https://github.com/ВАШ-ЛОГИН/pc-configurator`
+- Сайт: `https://arturnabiev41.github.io/pc-configurator/`
+- API (Render): `https://pc-configurator-api-jeu5.onrender.com/api` · проверка: `/api/health`
+- Код: `https://github.com/ArturNabiev41/pc-configurator`
 
 > Бесплатный сервис Render «засыпает» через 15 минут без запросов, первый запрос после сна идёт 30–60 секунд. **За 5 минут до показа откройте `/api/health` и дождитесь `{"status":"ok"}`.**
 
@@ -39,7 +39,7 @@
 | Симптом | Что делать |
 |---|---|
 | «Нет связи с сервером» | Render спит — откройте `/api/health`, подождите минуту |
-| Ошибка CORS в консоли | В Render переменная `CORS_ORIGIN` должна быть ровно `https://ВАШ-ЛОГИН.github.io` (без `/` и без пути) |
+| Ошибка CORS в консоли | В Render переменная `CORS_ORIGIN` должна быть ровно `https://arturnabiev41.github.io` (без `/` и без пути) |
 | Картинки/стили 404 на Pages | Адрес должен быть с папкой репозитория: `.../pc-configurator/`; перезапустите workflow Pages |
 | 401 при входе | Пароль не совпадает с заданным в Render; задайте заново и нажмите Manual Deploy → Clear cache & deploy (seed не перезаписывает пароли существующих пользователей — см. ниже) |
-| Запасной вариант | Тот же сайт целиком открывается по адресу Render: `https://pc-configurator-api.onrender.com/` |
+| Запасной вариант | Тот же сайт целиком открывается по адресу Render: `https://pc-configurator-api-jeu5.onrender.com/` |
